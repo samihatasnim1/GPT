@@ -1,0 +1,9 @@
+# Lane frame: x along the walking direction, y to the robot's left, origin at the lane start line,
+# centre of the lane. Measure every void with a tape measure (+-5 mm) BEFORE the trials.
+layout_id: 1
+start_mark: {x: -0.60, y: 0.0}      # where the robot's base centre stands at trial start (lane frame)
+panels:                              # for bookkeeping; sound panels need no entry in 'voids'
+  - {id: P1, x0: 0.0, x1: 0.6, material: "C30 slab, 10 cm"}
+  - {id: P2, x0: 0.6, x1: 1.2, material: "C30 slab, 10 cm, void"}
+voids:                               # square plan size (m), cover depth (m), centre (m)
+  - {panel: P2, cx: 0.90, cy: 0.12, size: 0.30, depth: 0.02, insert: "XPS foam 30x30x3 cm"}
