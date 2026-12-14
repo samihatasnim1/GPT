@@ -337,8 +337,9 @@ for ax, ch, title in zip(axs, [12, 2, 15, 11], ["foot force (raw counts)", "knee
     ax.axvline(0, color="k", lw=0.5, ls=":")
     ax.set_title(title, fontsize=8)
     ax.set_xlabel("time from touchdown (ms)")
-axs[0].legend(fontsize=6, frameon=False, loc="upper left")
-fig.tight_layout()
+h_, l_ = axs[0].get_legend_handles_labels()
+fig.legend(h_, l_, fontsize=7, frameon=False, loc="lower center", ncol=4)
+fig.tight_layout(rect=(0, 0.1, 1, 1))
 fig.savefig(os.path.join(FIG, "fig2_mean_footstep_signals.png"))
 plt.close(fig)
 
@@ -413,7 +414,7 @@ plt.close(fig)
 
 # Fig 7: stiffness sweep
 if "sweep" in summary:
-    fig, ax = plt.subplots(figsize=(4.2, 2.8))
+    fig, ax = plt.subplots(figsize=(4.6, 3.1))
     lams = [1.0, 0.1, 0.01, 0.001, 0.0003]
     for mn in [BEST, "gbm"]:
         a = [summary["sweep"][f"{l}_{mn}"]["auroc"] for l in lams]
@@ -429,9 +430,8 @@ if "sweep" in summary:
     ax.axhline(0.5, color="k", ls=":", lw=0.6)
     ax.set_xlabel("λ = E_eff / E_concrete   (1 = real concrete)")
     ax.set_ylabel("footstep AUROC")
-    ax.text(1.0, 0.535, "real concrete\n(rigid control = x)", fontsize=6.5, ha="center")
-    ax.set_title("plateau at λ ≥ 0.01 = stiffness cap (upper bound)", fontsize=7)
-    ax.legend(fontsize=6, frameon=False, loc="center right")
+    ax.set_title("x = rigid control (real concrete); values at λ ≥ 0.01 are upper bounds (stiffness cap)", fontsize=6.5)
+    ax.legend(fontsize=6, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "fig7_stiffness_sweep.png"))
     plt.close(fig)
